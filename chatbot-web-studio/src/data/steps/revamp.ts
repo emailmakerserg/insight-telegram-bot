@@ -1,0 +1,100 @@
+import type { StepNode } from '../../types/bot.types.js';
+import { opt } from '../stepBuilders.js';
+
+// Branch 3 "Improve an existing website", PDF pp. 21–23
+export const revampSteps: StepNode[] = [
+  {
+    id: 'revamp_cms',
+    sectionTitle: 'Website Platform',
+    type: 'single_choice',
+    saveKey: 'revamp_cms',
+    defaultNextStepId: 'revamp_tasks',
+    text: 'Which platform is your website built on?',
+    options: [
+      opt('rc_wp', 'WordPress'),
+      opt('rc_tilda', 'Tilda'),
+      opt('rc_opencart', 'OpenCart'),
+      opt('rc_joomla', 'Joomla'),
+      opt('rc_bitrix', 'Bitrix / Enterprise CMS'),
+      opt('rc_other', 'Other', { followUpPrompt: 'Specify which platform your website uses:' }),
+      opt('rc_unknown', 'Not sure, need a consultation'),
+    ],
+  },
+  {
+    id: 'revamp_tasks',
+    sectionTitle: 'What to Improve',
+    type: 'multi_choice',
+    saveKey: 'revamp_tasks',
+    defaultNextStepId: 'revamp_link',
+    text: 'What exactly would you like to improve?\nYou can select multiple options.',
+    options: [
+      opt('rt_visual', 'Improve visuals or do a redesign'),
+      opt('rt_layout', 'Fix layout, structure, or logic'),
+      opt('rt_bugs', 'Fix bugs, errors, or broken features'),
+      opt('rt_pages', 'Update structure: add/remove pages'),
+      opt('rt_features', 'Add new features (calculator, quiz, forms, cart, etc.)'),
+      opt('rt_advice', 'Need specialist recommendations'),
+      opt('rt_migrate', 'Migrate website to another platform'),
+      opt('rt_other', 'Other', { followUpPrompt: 'Describe what else needs to be improved:' }),
+      opt('rt_done', '✅ Done', { isDoneButton: true }),
+    ],
+  },
+  {
+    // S17: link can be sent directly as text or selected via button
+    id: 'revamp_link',
+    sectionTitle: 'Website Link',
+    type: 'text_input',
+    saveKey: 'revamp_link',
+    defaultNextStepId: 'revamp_rebuild',
+    text: 'Enter your website link for analysis.\nYou can also choose:',
+    options: [
+      opt('rl_forgot', 'Don’t remember the link, need help'),
+      opt('rl_down', 'Website won’t open, need help'),
+    ],
+  },
+  {
+    id: 'revamp_rebuild',
+    sectionTitle: 'Full Rebuild',
+    type: 'single_choice',
+    saveKey: 'revamp_rebuild',
+    defaultNextStepId: 'revamp_seo',
+    text: 'Are you open to a full website rebuild?',
+    options: [
+      opt('rr_yes', 'Yes, feel free to propose that option too'),
+      opt('rr_no', 'No, improvements only'),
+      opt('rr_unsure', 'Not sure, need a consultation'),
+    ],
+  },
+  {
+    id: 'revamp_seo',
+    sectionTitle: 'Current Promotion',
+    type: 'multi_choice',
+    saveKey: 'revamp_seo',
+    defaultNextStepId: 'revamp_access',
+    text: 'Is the website currently being promoted?\n\nWe factor this in to preserve your search rankings during updates.',
+    options: [
+      opt('rs_direct', 'Yes, Search Ads (Google Ads / PPC)'),
+      opt('rs_business', 'Yes, Google Business Profile'),
+      opt('rs_seo', 'Yes, SEO promotion'),
+      opt('rs_other', 'Other', { followUpPrompt: 'Describe how you are promoting the website:' }),
+      opt('rs_none', 'No, not promoting yet', { exclusive: true }),
+      opt('rs_done', '✅ Done', { isDoneButton: true }),
+    ],
+  },
+  {
+    id: 'revamp_access',
+    sectionTitle: 'Website Access',
+    type: 'single_choice',
+    saveKey: 'revamp_access',
+    defaultNextStepId: 'final_name',
+    text: 'Do you have access credentials for the website?',
+    options: [
+      opt('ra_all', 'Yes, I have full access (domain and hosting)'),
+      opt('ra_domain', 'Domain access only'),
+      opt('ra_hosting', 'Hosting access only'),
+      opt('ra_lost', 'Forgot/lost credentials, need help'),
+      opt('ra_none', 'No access credentials at all'),
+      opt('ra_other', 'Other', { followUpPrompt: 'Describe your access situation:' }),
+    ],
+  },
+];
